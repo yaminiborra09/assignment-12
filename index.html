@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Dice Roller</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffcc70, #ff8177);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        text-align: center;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        width: 90%;
+        max-width: 400px;
+    }
+    h1 {
+        color: #333;
+    }
+    .dice-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+    }
+    .dice {
+        font-size: 60px;
+        background: #f5f5f5;
+        border-radius: 10px;
+        padding: 20px;
+        flex: 1;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        background: #ff8177;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: white;
+        width: 100%;
+    }
+    button:hover {
+        background: #ff4b2b;
+    }
+    #result {
+        margin-top: 15px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎲 Custom Dice Roller 🎲</h1>
+    <div class="dice-container">
+        <div class="dice" id="dice1">🎯</div>
+        <div class="dice" id="dice2">🎯</div>
+    </div>
+    <button onclick="rollDice()">Roll Dice</button>
+    <p id="result">Click Roll to Start!</p>
+</div>
+
+<script>
+    function rollDice() {
+        const diceFaces = ["🪙","🍀","💎","🎯","⭐","🍒"]; // unique icons instead of standard dice
+        const random1 = Math.floor(Math.random() * 6);
+        const random2 = Math.floor(Math.random() * 6);
+
+        document.getElementById("dice1").textContent = diceFaces[random1];
+        document.getElementById("dice2").textContent = diceFaces[random2];
+
+        document.getElementById("result").textContent =
+            `You got ${random1 + 1} and ${random2 + 1} (Total: ${random1 + random2 + 2})`;
+    }
+</script>
+
+</body>
+</html>
