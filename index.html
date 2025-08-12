@@ -14,6 +14,7 @@
         justify-content: center;
         align-items: center;
         height: 100vh;
+        \][oi9o]
     }
     .container {
         text-align: center;
@@ -71,20 +72,6 @@
     <button onclick="rollDice()">Roll Dice</button>
     <p id="result">Click Roll to Start!</p>
 </div>
-
-<script>
-    function rollDice() {
-        const diceFaces = ["🪙","🍀","💎","🎯","⭐","🍒"]; // unique icons instead of standard dice
-        const random1 = Math.floor(Math.random() * 6);
-        const random2 = Math.floor(Math.random() * 6);
-
-        document.getElementById("dice1").textContent = diceFaces[random1];
-        document.getElementById("dice2").textContent = diceFaces[random2];
-
-        document.getElementById("result").textContent =
-            `You got ${random1 + 1} and ${random2 + 1} (Total: ${random1 + random2 + 2})`;
-    }
-</script>
 
 </body>
 </html>
